@@ -729,6 +729,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap">
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(function(){try{var c=new URLSearchParams(location.search).get('utm_campaign');
+var V={'2612-maebarai':'ad-mae','2612-iwaikin':'ad-iwa'};
+if(V[c])sessionStorage.setItem('libeluck_ad',c);
+var k=sessionStorage.getItem('libeluck_ad');if(V[k])document.documentElement.classList.add('ad2612',V[k]);}catch(e){}})();
+</script>
 <style>
 /* 全幅の編集型レイアウト。写真を大きく敷き、紺と白の区画を交互に。道路（Last 1 Mile）と軽バンをページ全体の目印にする。明るい見た目で固定 */
 :root {
@@ -1534,22 +1540,49 @@ em.hl-dark { background-image: linear-gradient(transparent 60%, rgba(0,145,230,.
 .sim-dl .total dd b { font-size: clamp(26px, 3.2vw, 34px); color: var(--blue); margin: 0 2px; }
 .sim-note { margin: 16px 0 0; font-size: 13px; line-height: 1.8; color: #4A5E6C; }
 @media (min-width: 760px) { .sim-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; } .sim-card { padding: 30px 32px 26px; } }
+
+/* ---- 広告から来た人の最初の画面（2612-lp） ---- */
+.adfv { display: none; }
+html.ad2612 .loader, html.ad2612 .slam { display: none !important; }
+html.ad2612 .hero .big, html.ad2612 .hero .sub, html.ad2612 .hero .tags, html.ad2612 .hero .entry, html.ad2612 .hero .scroll-cue, html.ad2612 .hero .kicker { display: none; }
+html.ad2612 .hero .fx { opacity: 1 !important; transform: none !important; transition: none !important; }
+html.ad2612 .hero-in { padding-block: 74px 56px; }
+html.ad2612 .hero .area { margin-top: 10px; }
+html.ad2612 .hero .cta-row { margin-top: 12px; }
+html.ad2612 .adfv { display: block; }
+.adfv-h { margin: 14px 0 0; font-family: var(--display); font-weight: 900; font-size: clamp(24px, 6.6vw, 48px); line-height: 1.32; letter-spacing: .01em; }
+.adfv-h em { font-style: normal; color: #7CC8F5; }
+.adfv ol { margin: 12px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; max-width: 560px; }
+.adfv li { display: grid; grid-template-columns: 52px 1fr; gap: 8px; align-items: start; padding: 8px 12px; border-radius: 14px; background: rgba(0,26,43,.62); border: 1px solid rgba(255,255,255,.18); backdrop-filter: blur(8px); }
+.adfv li b { font-family: var(--display); font-size: 12px; letter-spacing: .06em; color: #7CC8F5; padding-top: 2px; }
+.adfv li p { margin: 0; font-size: 13.5px; line-height: 1.6; }
+.adfv li p strong { font-size: 15.5px; display: block; }
+.adfv li small { display: block; font-size: 12px; opacity: .75; margin-top: 2px; }
+.adfv-chip { display: inline-block; margin: 10px 0 0; padding: 3px 12px; border-radius: 999px; background: #7CC8F5; color: #001A2B; font-weight: 800; font-size: 14px; }
+.adfv-chip sup { font-size: 10px; }
+.adfv-note { margin: 6px 0 0; font-size: 11px; line-height: 1.5; opacity: .78; max-width: 560px; }
+.adfv .tbd { background: #FFE14D; color: #3A2E00; font-weight: 700; padding: 0 5px; border-radius: 4px; font-size: 12px; white-space: nowrap; }
+@media (min-width: 701px) { .adfv li p { font-size: 16px; } }
+/* ---- 最初の演出なし（2612-no-opening） ---- */
+.loader, .slam, .js .loader, .js .slam { display: none !important; }
+.js .hero .big { opacity: 0; transition: opacity .3s ease; }
+.js.ready .hero .big { opacity: 1; }
+.js .big .row > span:first-child, .js.ready .big .row > span:first-child { transform: none !important; transition: none !important; }
+.js .hero .ch { opacity: 1; transform: none; transition: none; }
+.js .hero .fx, .js .hero .kicker.fx, .js .hero .fx:not(.kicker) { opacity: 1 !important; transform: none !important; transition: none !important; }
+.js .drive i { transition-delay: .3s !important; }
+.js .drive svg { transition-delay: .45s, .45s !important; }
+
+/* ---- 広告2回目：前払い／祝い金（2612-2ban） ---- */
+.adfv .v-mae, .adfv .v-iwa { display: none; }
+html.ad-mae .adfv .v-mae, html.ad-iwa .adfv .v-iwa { display: block; }
+html.ad-iwa .adfv-note { display: none; }
+.adfv-sub { margin: 8px 0 0; font-size: 15px; line-height: 1.55; font-weight: 700; }
+.adfv-sub.v-iwa { font-size: 11.5px; font-weight: 600; opacity: .92; }
 </style>
 </head>
 <body>
-<div class="loader" id="loader" aria-hidden="true">
-  <div class="ld">
-    <img src="logo.png" alt="">
-    <div class="ld-road"><i></i><svg viewBox="0 0 64 34"><rect x="2" y="4" width="40" height="22" rx="3" fill="#fff"/><path d="M42 9h10l8 9v8H42z" fill="#fff"/><path d="M45 11h6l5 6h-11z" fill="#A4D8F7"/><rect x="2" y="17" width="58" height="4" fill="#0091E6"/><circle cx="14" cy="27" r="5" fill="#0B2233"/><circle cx="50" cy="27" r="5" fill="#0B2233"/></svg></div>
-    <p>BEYOND THE LAST 1 MILE</p>
-  </div>
-</div>
-
-<div class="slam" id="slam" aria-hidden="true">
-  <i class="beam b1"></i><i class="beam b2"></i>
-  <p class="s1"><b>AI</b>には、</p>
-  <p class="s2">届けられない。</p>
-</div>
+<script>if(document.documentElement.classList.contains('ad2612'))document.documentElement.classList.add('ready');</script>
 
 <header class="hd" id="hd">
   <div class="wrap hd-in">
@@ -1569,6 +1602,19 @@ em.hl-dark { background-image: linear-gradient(transparent 60%, rgba(0,145,230,.
     <div class="wrap hero-in">
       <p class="kicker fx">K-KAMOTSU DRIVER RECRUIT — KANTO / KANSAI</p>
       <h1 class="big" aria-label="AIには、届けられない。"><span class="row r1" style="--r:0"><span><b class="ai">AI</b>には、</span></span><br><span class="row r2" style="--r:1"><span>届けられない。</span><span class="drive" aria-hidden="true"><i></i><svg viewBox="0 0 64 34"><rect x="2" y="4" width="40" height="22" rx="3" fill="#fff"/><path d="M42 9h10l8 9v8H42z" fill="#fff"/><path d="M45 11h6l5 6h-11z" fill="#A4D8F7"/><rect x="2" y="17" width="58" height="4" fill="#0091E6"/><circle cx="14" cy="27" r="5" fill="#0B2233"/><circle cx="50" cy="27" r="5" fill="#0B2233"/></svg></span></span></h1>
+      <div class="adfv">
+        <p class="adfv-h v-mae">働いた分を、<br><em>月の途中で受け取れる。</em></p>
+        <p class="adfv-sub v-mae">15日まで働いた分を、17日に前払い。</p>
+        <p class="adfv-h v-iwa">最初の月に、<br><em>5万円の祝い金。</em></p>
+        <p class="adfv-sub v-iwa">※週5日以上・3か月以上の継続・インボイス登録が条件です<br>運送がはじめての人が約7割</p>
+        <p class="adfv-chip">週2〜3日からOK<sup>※</sup></p>
+        <ol>
+          <li><b>お金</b><p><strong>15日締め→2日後に前払い。</strong><small>最大15万円・手数料2%</small></p></li>
+          <li><b>始め方</b><p><strong>履歴書はいりません。LINEで面談日を決めるだけ。</strong>面談は45分、オンラインでもOK。<small>面談で単価と条件を書面で確認してから契約</small></p></li>
+          <li><b>研修</b><p><strong>最短で面談の翌日から研修スタート。</strong><small>先輩の車に同乗し、3〜7日で独り立ち</small></p></li>
+        </ol>
+        <p class="adfv-note">※初月5万円の祝い金は、週5日以上・3か月以上の継続・インボイス登録が条件です</p>
+      </div>
       <p class="sub fx" style="--f:0">関東・関西で約220人が走る、軽貨物ドライバーの仕事。運転の仕事がはじめてでも、ここから始められます。</p>
       <p class="area fx" style="--f:1"><span>募集エリア</span><b>神奈川県全域・滋賀県全域・京都市内</b></p>
       <ul class="tags fx" style="--f:1"><li>未経験OK</li><li>年齢不問</li><li>業務委託</li><li>高単価の案件</li><li>車両の相談OK</li></ul>
@@ -1994,21 +2040,8 @@ em.hl-dark { background-image: linear-gradient(transparent 60%, rgba(0,145,230,.
   $$('[data-chars]').forEach(el => { el.innerHTML = [...el.textContent].map((c, i) => `<span class="ch" style="--c:${i}">${c}</span>`).join(''); });
   $$('.sl').forEach(el => { el.innerHTML = el.innerHTML.split(/<br\s*\/?>/i).map((h, k) => `<span class="ln"><span style="--k:${k}">${h}</span></span>`).join(''); });
 
-  // オープニング → 本編
-  const loader = $('#loader');
-  let started = false;
-  const slam = $('#slam');
-  const start = () => {
-    if (started) return; started = true;
-    loader.classList.add('out'); setTimeout(() => loader.remove(), 900);
-    if (!slam) { setTimeout(() => root.classList.add('ready'), 200); return; }
-    setTimeout(() => slam.classList.add('go1'), 150);
-    setTimeout(() => slam.classList.add('go2'), 1000);
-    setTimeout(() => { slam.classList.add('out'); root.classList.add('ready'); }, 1950);
-    setTimeout(() => slam.remove(), 2800);
-  };
-  if (reduce) { loader.remove(); const sl = $('#slam'); if (sl) sl.remove(); root.classList.add('ready'); started = true; }
-  else { const img = $('.hero-bg img'); Promise.all([document.fonts.ready, img.decode ? img.decode().catch(() => {}) : 0]).then(() => setTimeout(start, 250)); setTimeout(start, 1000); }
+  // オープニングなし（2612-no-opening）：すぐ本編に入る
+  root.classList.add('ready');
 
 
   // 現れる動き：最初の画面より下にあるものだけ隠してから出す
@@ -2181,16 +2214,19 @@ em.hl-dark { background-image: linear-gradient(transparent 60%, rgba(0,145,230,.
    utm_campaign=2612-lp で来た人だけ、LINEの友だち追加リンクとQRを LINE公式の流入経路「IG広告A_LP経由」に差し替える。
    同じタブで読み直しても効くよう sessionStorage に覚える。普通の訪問者は lin.ee のまま。 */
 (function () {
-  var AD = '2612-lp', KEY = 'libeluck_ad';
-  var URL_AD = 'https://lin.ee/nITET6h';  // LINE公式の流入経路「IG広告A_LP経由」
+  var KEY = 'libeluck_ad';
+  // 2回目（2026-12-14〜）：前払いの広告→「IG広告A_LP経由」、祝い金の広告→「IG広告B_LINE直行」（1回目の経路を使い回し、期間で分ける）
+  var URLS = { '2612-maebarai': 'https://lin.ee/nITET6h', '2612-iwaikin': 'https://lin.ee/7wbP688' };
   var camp = new URLSearchParams(location.search).get('utm_campaign');
   try {
-    if (camp === AD) sessionStorage.setItem(KEY, AD);
+    if (URLS[camp]) sessionStorage.setItem(KEY, camp);
     else { camp = sessionStorage.getItem(KEY); }
   } catch (e) {}
-  if (camp !== AD) return;
+  if (!URLS[camp]) return;
+  var URL_AD = URLS[camp];
   document.querySelectorAll('a[href^="https://lin.ee/RsxmZmU"]').forEach(function (a) { a.href = URL_AD; });
-  document.querySelectorAll('img[data-ad-src]').forEach(function (img) { img.src = img.getAttribute('data-ad-src'); });
+  // QR（qr-ad.png）は A の経路なので前払いの人だけ差し替える
+  if (camp === '2612-maebarai') document.querySelectorAll('img[data-ad-src]').forEach(function (img) { img.src = img.getAttribute('data-ad-src'); });
 })();
 </script>
 <script>
